@@ -1,0 +1,1408 @@
+{
+  "complexes": [
+    {
+      "id": 0,
+      "name": "ЖК-1",
+      "district": "Центральный",
+      "price_per_m2": 194901.42459033697
+    },
+    {
+      "id": 1,
+      "name": "ЖК-2",
+      "district": "Северный",
+      "price_per_m2": 175852.07096486446
+    },
+    {
+      "id": 2,
+      "name": "ЖК-3",
+      "district": "Южный",
+      "price_per_m2": 199430.65614302078
+    },
+    {
+      "id": 3,
+      "name": "ЖК-4",
+      "district": "Западный",
+      "price_per_m2": 225690.89569224077
+    },
+    {
+      "id": 4,
+      "name": "ЖК-5",
+      "district": "Центральный",
+      "price_per_m2": 172975.3987582999
+    },
+    {
+      "id": 5,
+      "name": "ЖК-6",
+      "district": "Северный",
+      "price_per_m2": 172975.89129152457
+    },
+    {
+      "id": 6,
+      "name": "ЖК-7",
+      "district": "Южный",
+      "price_per_m2": 227376.38446522175
+    },
+    {
+      "id": 7,
+      "name": "ЖК-8",
+      "district": "Западный",
+      "price_per_m2": 203023.04187458727
+    },
+    {
+      "id": 8,
+      "name": "ЖК-9",
+      "district": "Центральный",
+      "price_per_m2": 165915.76842195145
+    },
+    {
+      "id": 9,
+      "name": "ЖК-10",
+      "district": "Северный",
+      "price_per_m2": 196276.80130757895
+    },
+    {
+      "id": 10,
+      "name": "ЖК-11",
+      "district": "Южный",
+      "price_per_m2": 166097.46921562613
+    },
+    {
+      "id": 11,
+      "name": "ЖК-12",
+      "district": "Западный",
+      "price_per_m2": 166028.1073928923
+    }
+  ],
+  "sales": [
+    {
+      "complex_id": 0,
+      "month": 1,
+      "units_sold": 31,
+      "avg_price": 206591.4455441439,
+      "mortgage_rate": 7.572207086396655
+    },
+    {
+      "complex_id": 0,
+      "month": 2,
+      "units_sold": 28,
+      "avg_price": 212980.0717151998,
+      "mortgage_rate": 7.83613288350523
+    },
+    {
+      "complex_id": 0,
+      "month": 3,
+      "units_sold": 31,
+      "avg_price": 208547.33751632774,
+      "mortgage_rate": 7.9653478157724
+    },
+    {
+      "complex_id": 0,
+      "month": 4,
+      "units_sold": 32,
+      "avg_price": 208071.86648819872,
+      "mortgage_rate": 8.832461857121157
+    },
+    {
+      "complex_id": 0,
+      "month": 5,
+      "units_sold": 12,
+      "avg_price": 195368.20138580023,
+      "mortgage_rate": 9.119423611561837
+    },
+    {
+      "complex_id": 0,
+      "month": 6,
+      "units_sold": 22,
+      "avg_price": 214876.77956879023,
+      "mortgage_rate": 7.221617992909106
+    },
+    {
+      "complex_id": 0,
+      "month": 7,
+      "units_sold": 37,
+      "avg_price": 199969.77728167822,
+      "mortgage_rate": 8.37311891472942
+    },
+    {
+      "complex_id": 0,
+      "month": 8,
+      "units_sold": 17,
+      "avg_price": 216984.5768330584,
+      "mortgage_rate": 7.590948098276069
+    },
+    {
+      "complex_id": 0,
+      "month": 9,
+      "units_sold": 15,
+      "avg_price": 211498.2649852146,
+      "mortgage_rate": 7.646883347992932
+    },
+    {
+      "complex_id": 0,
+      "month": 10,
+      "units_sold": 9,
+      "avg_price": 221992.4945482084,
+      "mortgage_rate": 6.9561035917651655
+    },
+    {
+      "complex_id": 0,
+      "month": 11,
+      "units_sold": 18,
+      "avg_price": 211578.47607942487,
+      "mortgage_rate": 9.188625726430612
+    },
+    {
+      "complex_id": 0,
+      "month": 12,
+      "units_sold": 30,
+      "avg_price": 219591.55212365673,
+      "mortgage_rate": 8.025500668081348
+    },
+    {
+      "complex_id": 1,
+      "month": 1,
+      "units_sold": 55,
+      "avg_price": 201313.3926836982,
+      "mortgage_rate": 9.070985187017369
+    },
+    {
+      "complex_id": 1,
+      "month": 2,
+      "units_sold": 24,
+      "avg_price": 183667.11739737695,
+      "mortgage_rate": 8.721502462358647
+    },
+    {
+      "complex_id": 1,
+      "month": 3,
+      "units_sold": 20,
+      "avg_price": 183593.64646404417,
+      "mortgage_rate": 6.633217861113702
+    },
+    {
+      "complex_id": 1,
+      "month": 4,
+      "units_sold": 42,
+      "avg_price": 191835.96843792312,
+      "mortgage_rate": 8.677767409673342
+    },
+    {
+      "complex_id": 1,
+      "month": 5,
+      "units_sold": 36,
+      "avg_price": 199986.7040339216,
+      "mortgage_rate": 8.597044646179075
+    },
+    {
+      "complex_id": 1,
+      "month": 6,
+      "units_sold": 33,
+      "avg_price": 178368.78095124013,
+      "mortgage_rate": 9.164768645504523
+    },
+    {
+      "complex_id": 1,
+      "month": 7,
+      "units_sold": 45,
+      "avg_price": 193417.64479181293,
+      "mortgage_rate": 6.876101665459963
+    },
+    {
+      "complex_id": 1,
+      "month": 8,
+      "units_sold": 20,
+      "avg_price": 190656.4437774745,
+      "mortgage_rate": 8.63795294322489
+    },
+    {
+      "complex_id": 1,
+      "month": 9,
+      "units_sold": 35,
+      "avg_price": 198244.5590750485,
+      "mortgage_rate": 7.918881045841313
+    },
+    {
+      "complex_id": 1,
+      "month": 10,
+      "units_sold": 25,
+      "avg_price": 182606.5926947762,
+      "mortgage_rate": 8.784208187653938
+    },
+    {
+      "complex_id": 1,
+      "month": 11,
+      "units_sold": 30,
+      "avg_price": 181172.98188747346,
+      "mortgage_rate": 7.034442328105025
+    },
+    {
+      "complex_id": 1,
+      "month": 12,
+      "units_sold": 31,
+      "avg_price": 190710.04734325927,
+      "mortgage_rate": 8.961173766418355
+    },
+    {
+      "complex_id": 2,
+      "month": 1,
+      "units_sold": 21,
+      "avg_price": 211707.0964846537,
+      "mortgage_rate": 8.357112571511747
+    },
+    {
+      "complex_id": 2,
+      "month": 2,
+      "units_sold": 16,
+      "avg_price": 201733.47923206878,
+      "mortgage_rate": 8.743711283771226
+    },
+    {
+      "complex_id": 2,
+      "month": 3,
+      "units_sold": 15,
+      "avg_price": 227242.18806621656,
+      "mortgage_rate": 7.498242956415464
+    },
+    {
+      "complex_id": 2,
+      "month": 4,
+      "units_sold": 25,
+      "avg_price": 225500.04973860885,
+      "mortgage_rate": 9.158186652932027
+    },
+    {
+      "complex_id": 2,
+      "month": 5,
+      "units_sold": 16,
+      "avg_price": 226131.20015030284,
+      "mortgage_rate": 8.513267433113356
+    },
+    {
+      "complex_id": 2,
+      "month": 6,
+      "units_sold": 31,
+      "avg_price": 226236.86752918997,
+      "mortgage_rate": 8.175553293954833
+    },
+    {
+      "complex_id": 2,
+      "month": 7,
+      "units_sold": 14,
+      "avg_price": 206249.2449965916,
+      "mortgage_rate": 7.672337853402232
+    },
+    {
+      "complex_id": 2,
+      "month": 8,
+      "units_sold": 29,
+      "avg_price": 225179.06589019738,
+      "mortgage_rate": 7.70804732917438
+    },
+    {
+      "complex_id": 2,
+      "month": 9,
+      "units_sold": 19,
+      "avg_price": 211917.3386789124,
+      "mortgage_rate": 7.765412866624853
+    },
+    {
+      "complex_id": 2,
+      "month": 10,
+      "units_sold": 15,
+      "avg_price": 209530.2784165504,
+      "mortgage_rate": 7.710863143530058
+    },
+    {
+      "complex_id": 2,
+      "month": 11,
+      "units_sold": 16,
+      "avg_price": 214950.06925728958,
+      "mortgage_rate": 8.40405085681454
+    },
+    {
+      "complex_id": 2,
+      "month": 12,
+      "units_sold": 9,
+      "avg_price": 228501.12690078164,
+      "mortgage_rate": 9.403958738659293
+    },
+    {
+      "complex_id": 3,
+      "month": 1,
+      "units_sold": 30,
+      "avg_price": 235876.7199777779,
+      "mortgage_rate": 6.326495378009777
+    },
+    {
+      "complex_id": 3,
+      "month": 2,
+      "units_sold": 30,
+      "avg_price": 227433.63851405002,
+      "mortgage_rate": 10.463242112485286
+    },
+    {
+      "complex_id": 3,
+      "month": 3,
+      "units_sold": 33,
+      "avg_price": 233800.9363439941,
+      "mortgage_rate": 7.7409713552611095
+    },
+    {
+      "complex_id": 3,
+      "month": 4,
+      "units_sold": 29,
+      "avg_price": 259058.74576639355,
+      "mortgage_rate": 6.831321962380468
+    },
+    {
+      "complex_id": 3,
+      "month": 5,
+      "units_sold": 35,
+      "avg_price": 251474.48766628848,
+      "mortgage_rate": 6.850207422505641
+    },
+    {
+      "complex_id": 3,
+      "month": 6,
+      "units_sold": 34,
+      "avg_price": 238141.69138882673,
+      "mortgage_rate": 7.090612545205261
+    },
+    {
+      "complex_id": 3,
+      "month": 7,
+      "units_sold": 39,
+      "avg_price": 243828.8159429497,
+      "mortgage_rate": 9.392325753491903
+    },
+    {
+      "complex_id": 3,
+      "month": 8,
+      "units_sold": 19,
+      "avg_price": 227071.28242516165,
+      "mortgage_rate": 7.433702270397228
+    },
+    {
+      "complex_id": 3,
+      "month": 9,
+      "units_sold": 40,
+      "avg_price": 226252.4539874884,
+      "mortgage_rate": 8.87358941563538
+    },
+    {
+      "complex_id": 3,
+      "month": 10,
+      "units_sold": 14,
+      "avg_price": 247532.33943380642,
+      "mortgage_rate": 8.068562974806028
+    },
+    {
+      "complex_id": 3,
+      "month": 11,
+      "units_sold": 30,
+      "avg_price": 238783.29269760335,
+      "mortgage_rate": 7.085309068738723
+    },
+    {
+      "complex_id": 3,
+      "month": 12,
+      "units_sold": 19,
+      "avg_price": 256995.13533476891,
+      "mortgage_rate": 7.677938483794325
+    },
+    {
+      "complex_id": 4,
+      "month": 1,
+      "units_sold": 40,
+      "avg_price": 177514.83350017224,
+      "mortgage_rate": 8.741240635045218
+    },
+    {
+      "complex_id": 4,
+      "month": 2,
+      "units_sold": 48,
+      "avg_price": 179742.95333691317,
+      "mortgage_rate": 8.377769591973092
+    },
+    {
+      "complex_id": 4,
+      "month": 3,
+      "units_sold": 56,
+      "avg_price": 177871.6518553813,
+      "mortgage_rate": 8.152420862259259
+    },
+    {
+      "complex_id": 4,
+      "month": 4,
+      "units_sold": 55,
+      "avg_price": 194943.13106207422,
+      "mortgage_rate": 6.935168847136994
+    },
+    {
+      "complex_id": 4,
+      "month": 5,
+      "units_sold": 44,
+      "avg_price": 196009.75678413076,
+      "mortgage_rate": 9.06529246884595
+    },
+    {
+      "complex_id": 4,
+      "month": 6,
+      "units_sold": 51,
+      "avg_price": 188042.073742787,
+      "mortgage_rate": 9.102687465462711
+    },
+    {
+      "complex_id": 4,
+      "month": 7,
+      "units_sold": 50,
+      "avg_price": 198238.382321193,
+      "mortgage_rate": 7.835499565838096
+    },
+    {
+      "complex_id": 4,
+      "month": 8,
+      "units_sold": 37,
+      "avg_price": 185575.28365866377,
+      "mortgage_rate": 6.906059590931526
+    },
+    {
+      "complex_id": 4,
+      "month": 9,
+      "units_sold": 46,
+      "avg_price": 177540.00986832767,
+      "mortgage_rate": 7.9842850601475535
+    },
+    {
+      "complex_id": 4,
+      "month": 10,
+      "units_sold": 44,
+      "avg_price": 177615.18817348973,
+      "mortgage_rate": 7.616676693734097
+    },
+    {
+      "complex_id": 4,
+      "month": 11,
+      "units_sold": 54,
+      "avg_price": 191681.12939004347,
+      "mortgage_rate": 7.265452350052474
+    },
+    {
+      "complex_id": 4,
+      "month": 12,
+      "units_sold": 46,
+      "avg_price": 186177.24643355302,
+      "mortgage_rate": 6.113471954214361
+    },
+    {
+      "complex_id": 5,
+      "month": 1,
+      "units_sold": 33,
+      "avg_price": 198221.99648317933,
+      "mortgage_rate": 7.184189715034561
+    },
+    {
+      "complex_id": 5,
+      "month": 2,
+      "units_sold": 47,
+      "avg_price": 189351.65624558227,
+      "mortgage_rate": 7.76040549180619
+    },
+    {
+      "complex_id": 5,
+      "month": 3,
+      "units_sold": 40,
+      "avg_price": 187944.46083644265,
+      "mortgage_rate": 9.453534077157316
+    },
+    {
+      "complex_id": 5,
+      "month": 4,
+      "units_sold": 28,
+      "avg_price": 191720.9110744455,
+      "mortgage_rate": 7.965470343905191
+    },
+    {
+      "complex_id": 5,
+      "month": 5,
+      "units_sold": 30,
+      "avg_price": 197377.39056920618,
+      "mortgage_rate": 8.482472415243185
+    },
+    {
+      "complex_id": 5,
+      "month": 6,
+      "units_sold": 37,
+      "avg_price": 198057.08812582347,
+      "mortgage_rate": 8.740340817947738
+    },
+    {
+      "complex_id": 5,
+      "month": 7,
+      "units_sold": 31,
+      "avg_price": 195059.80994650404,
+      "mortgage_rate": 6.485152775314136
+    },
+    {
+      "complex_id": 5,
+      "month": 8,
+      "units_sold": 30,
+      "avg_price": 187422.87048842144,
+      "mortgage_rate": 7.487034682364378
+    },
+    {
+      "complex_id": 5,
+      "month": 9,
+      "units_sold": 38,
+      "avg_price": 187766.91713955917,
+      "mortgage_rate": 8.385317379728837
+    },
+    {
+      "complex_id": 5,
+      "month": 10,
+      "units_sold": 38,
+      "avg_price": 198664.2083637831,
+      "mortgage_rate": 7.191063108609638
+    },
+    {
+      "complex_id": 5,
+      "month": 11,
+      "units_sold": 36,
+      "avg_price": 195740.54965831272,
+      "mortgage_rate": 6.857029702169377
+    },
+    {
+      "complex_id": 5,
+      "month": 12,
+      "units_sold": 42,
+      "avg_price": 191202.8128733916,
+      "mortgage_rate": 9.066198544097738
+    },
+    {
+      "complex_id": 6,
+      "month": 1,
+      "units_sold": 65,
+      "avg_price": 255006.48266857167,
+      "mortgage_rate": 7.3960956275154714
+    },
+    {
+      "complex_id": 6,
+      "month": 2,
+      "units_sold": 61,
+      "avg_price": 254603.4051946441,
+      "mortgage_rate": 11.85273149065472
+    },
+    {
+      "complex_id": 6,
+      "month": 3,
+      "units_sold": 67,
+      "avg_price": 254518.05345926792,
+      "mortgage_rate": 8.988202610504112
+    },
+    {
+      "complex_id": 6,
+      "month": 4,
+      "units_sold": 53,
+      "avg_price": 240186.18854092818,
+      "mortgage_rate": 8.758969220493267
+    },
+    {
+      "complex_id": 6,
+      "month": 5,
+      "units_sold": 57,
+      "avg_price": 228602.24810502608,
+      "mortgage_rate": 7.1440710821706315
+    },
+    {
+      "complex_id": 6,
+      "month": 6,
+      "units_sold": 74,
+      "avg_price": 237149.29155158176,
+      "mortgage_rate": 6.1327348074082515
+    },
+    {
+      "complex_id": 6,
+      "month": 7,
+      "units_sold": 51,
+      "avg_price": 228650.1988838399,
+      "mortgage_rate": 8.080198712540815
+    },
+    {
+      "complex_id": 6,
+      "month": 8,
+      "units_sold": 50,
+      "avg_price": 231709.96846148424,
+      "mortgage_rate": 9.088950596967367
+    },
+    {
+      "complex_id": 6,
+      "month": 9,
+      "units_sold": 66,
+      "avg_price": 234737.27520379197,
+      "mortgage_rate": 8.12855100007108
+    },
+    {
+      "complex_id": 6,
+      "month": 10,
+      "units_sold": 47,
+      "avg_price": 229139.0649005604,
+      "mortgage_rate": 8.216458589581976
+    },
+    {
+      "complex_id": 6,
+      "month": 11,
+      "units_sold": 72,
+      "avg_price": 249116.86041812444,
+      "mortgage_rate": 9.843413758320533
+    },
+    {
+      "complex_id": 6,
+      "month": 12,
+      "units_sold": 36,
+      "avg_price": 254497.36875669655,
+      "mortgage_rate": 8.186454314769428
+    },
+    {
+      "complex_id": 7,
+      "month": 1,
+      "units_sold": 31,
+      "avg_price": 203795.05963088552,
+      "mortgage_rate": 7.885263558533101
+    },
+    {
+      "complex_id": 7,
+      "month": 2,
+      "units_sold": 31,
+      "avg_price": 208300.452874643,
+      "mortgage_rate": 9.661301730608153
+    },
+    {
+      "complex_id": 7,
+      "month": 3,
+      "units_sold": 33,
+      "avg_price": 219748.89209667782,
+      "mortgage_rate": 7.346670767426288
+    },
+    {
+      "complex_id": 7,
+      "month": 4,
+      "units_sold": 44,
+      "avg_price": 211547.99656685317,
+      "mortgage_rate": 9.266406855372875
+    },
+    {
+      "complex_id": 7,
+      "month": 5,
+      "units_sold": 52,
+      "avg_price": 215801.3140313158,
+      "mortgage_rate": 9.032465260551147
+    },
+    {
+      "complex_id": 7,
+      "month": 6,
+      "units_sold": 29,
+      "avg_price": 226102.07526748237,
+      "mortgage_rate": 6.72008026673687
+    },
+    {
+      "complex_id": 7,
+      "month": 7,
+      "units_sold": 38,
+      "avg_price": 217463.27384838168,
+      "mortgage_rate": 8.774634053429336
+    },
+    {
+      "complex_id": 7,
+      "month": 8,
+      "units_sold": 34,
+      "avg_price": 217441.8937464299,
+      "mortgage_rate": 7.0674083434389185
+    },
+    {
+      "complex_id": 7,
+      "month": 9,
+      "units_sold": 31,
+      "avg_price": 215158.88838140413,
+      "mortgage_rate": 6.7522168180351505
+    },
+    {
+      "complex_id": 7,
+      "month": 10,
+      "units_sold": 45,
+      "avg_price": 204402.70555554272,
+      "mortgage_rate": 9.323263807151237
+    },
+    {
+      "complex_id": 7,
+      "month": 11,
+      "units_sold": 44,
+      "avg_price": 218345.2799287365,
+      "mortgage_rate": 6.564137848820561
+    },
+    {
+      "complex_id": 7,
+      "month": 12,
+      "units_sold": 35,
+      "avg_price": 207984.95832641204,
+      "mortgage_rate": 8.909738174959816
+    },
+    {
+      "complex_id": 8,
+      "month": 1,
+      "units_sold": 45,
+      "avg_price": 185849.286076089,
+      "mortgage_rate": 8.926232542885034
+    },
+    {
+      "complex_id": 8,
+      "month": 2,
+      "units_sold": 48,
+      "avg_price": 169113.8036493459,
+      "mortgage_rate": 9.808956829020163
+    },
+    {
+      "complex_id": 8,
+      "month": 3,
+      "units_sold": 45,
+      "avg_price": 181493.75762455421,
+      "mortgage_rate": 8.467057172728888
+    },
+    {
+      "complex_id": 8,
+      "month": 4,
+      "units_sold": 45,
+      "avg_price": 171059.59758041386,
+      "mortgage_rate": 9.060638578821411
+    },
+    {
+      "complex_id": 8,
+      "month": 5,
+      "units_sold": 33,
+      "avg_price": 175304.75302514102,
+      "mortgage_rate": 7.300621951603518
+    },
+    {
+      "complex_id": 8,
+      "month": 6,
+      "units_sold": 41,
+      "avg_price": 174291.7160987879,
+      "mortgage_rate": 7.569974614150084
+    },
+    {
+      "complex_id": 8,
+      "month": 7,
+      "units_sold": 30,
+      "avg_price": 182879.33677013035,
+      "mortgage_rate": 9.570110622038854
+    },
+    {
+      "complex_id": 8,
+      "month": 8,
+      "units_sold": 29,
+      "avg_price": 178260.8337312253,
+      "mortgage_rate": 7.175348672348927
+    },
+    {
+      "complex_id": 8,
+      "month": 9,
+      "units_sold": 30,
+      "avg_price": 189226.4731003725,
+      "mortgage_rate": 9.326471668319048
+    },
+    {
+      "complex_id": 8,
+      "month": 10,
+      "units_sold": 37,
+      "avg_price": 189996.29902929402,
+      "mortgage_rate": 7.494119946765706
+    },
+    {
+      "complex_id": 8,
+      "month": 11,
+      "units_sold": 20,
+      "avg_price": 180064.74038322747,
+      "mortgage_rate": 9.389566338614964
+    },
+    {
+      "complex_id": 8,
+      "month": 12,
+      "units_sold": 50,
+      "avg_price": 169093.62935845935,
+      "mortgage_rate": 8.527960427026473
+    },
+    {
+      "complex_id": 9,
+      "month": 1,
+      "units_sold": 66,
+      "avg_price": 212819.01087186646,
+      "mortgage_rate": 8.22897853818854
+    },
+    {
+      "complex_id": 9,
+      "month": 2,
+      "units_sold": 63,
+      "avg_price": 218060.8400215889,
+      "mortgage_rate": 6.888836187255903
+    },
+    {
+      "complex_id": 9,
+      "month": 3,
+      "units_sold": 51,
+      "avg_price": 212008.2144108798,
+      "mortgage_rate": 6.657992695946644
+    },
+    {
+      "complex_id": 9,
+      "month": 4,
+      "units_sold": 36,
+      "avg_price": 205039.63330897555,
+      "mortgage_rate": 7.923467938648454
+    },
+    {
+      "complex_id": 9,
+      "month": 5,
+      "units_sold": 59,
+      "avg_price": 216201.93611682465,
+      "mortgage_rate": 7.875474752406316
+    },
+    {
+      "complex_id": 9,
+      "month": 6,
+      "units_sold": 44,
+      "avg_price": 198728.82098180754,
+      "mortgage_rate": 4.635904473536689
+    },
+    {
+      "complex_id": 9,
+      "month": 7,
+      "units_sold": 56,
+      "avg_price": 212578.66090588045,
+      "mortgage_rate": 7.195263314924504
+    },
+    {
+      "complex_id": 9,
+      "month": 8,
+      "units_sold": 51,
+      "avg_price": 223684.76937384298,
+      "mortgage_rate": 8.249314541621954
+    },
+    {
+      "complex_id": 9,
+      "month": 9,
+      "units_sold": 68,
+      "avg_price": 224795.38707912064,
+      "mortgage_rate": 8.404582895117525
+    },
+    {
+      "complex_id": 9,
+      "month": 10,
+      "units_sold": 60,
+      "avg_price": 221798.73380238705,
+      "mortgage_rate": 8.496064233225875
+    },
+    {
+      "complex_id": 9,
+      "month": 11,
+      "units_sold": 50,
+      "avg_price": 202829.78940068022,
+      "mortgage_rate": 9.183482320141003
+    },
+    {
+      "complex_id": 9,
+      "month": 12,
+      "units_sold": 59,
+      "avg_price": 200593.07012627576,
+      "mortgage_rate": 7.766296820685995
+    },
+    {
+      "complex_id": 10,
+      "month": 1,
+      "units_sold": 36,
+      "avg_price": 186348.0618807802,
+      "mortgage_rate": 6.592536225623444
+    },
+    {
+      "complex_id": 10,
+      "month": 2,
+      "units_sold": 42,
+      "avg_price": 168177.8578738271,
+      "mortgage_rate": 9.360111366248171
+    },
+    {
+      "complex_id": 10,
+      "month": 3,
+      "units_sold": 49,
+      "avg_price": 176666.79953384976,
+      "mortgage_rate": 9.475356216949551
+    },
+    {
+      "complex_id": 10,
+      "month": 4,
+      "units_sold": 44,
+      "avg_price": 177773.97119905535,
+      "mortgage_rate": 7.995437171009704
+    },
+    {
+      "complex_id": 10,
+      "month": 5,
+      "units_sold": 48,
+      "avg_price": 184684.89417071576,
+      "mortgage_rate": 7.172769056447677
+    },
+    {
+      "complex_id": 10,
+      "month": 6,
+      "units_sold": 49,
+      "avg_price": 175437.22739696846,
+      "mortgage_rate": 8.088873006131744
+    },
+    {
+      "complex_id": 10,
+      "month": 7,
+      "units_sold": 50,
+      "avg_price": 171668.27465141017,
+      "mortgage_rate": 7.5987795281141635
+    },
+    {
+      "complex_id": 10,
+      "month": 8,
+      "units_sold": 45,
+      "avg_price": 190836.81016397002,
+      "mortgage_rate": 8.983504306358466
+    },
+    {
+      "complex_id": 10,
+      "month": 9,
+      "units_sold": 44,
+      "avg_price": 190247.27392621935,
+      "mortgage_rate": 7.226990216144533
+    },
+    {
+      "complex_id": 10,
+      "month": 10,
+      "units_sold": 61,
+      "avg_price": 183431.78368319134,
+      "mortgage_rate": 8.406226685049928
+    },
+    {
+      "complex_id": 10,
+      "month": 11,
+      "units_sold": 60,
+      "avg_price": 180655.43848116064,
+      "mortgage_rate": 7.23265243711195
+    },
+    {
+      "complex_id": 10,
+      "month": 12,
+      "units_sold": 41,
+      "avg_price": 181547.83747656815,
+      "mortgage_rate": 8.976309126481103
+    },
+    {
+      "complex_id": 11,
+      "month": 1,
+      "units_sold": 30,
+      "avg_price": 175697.62713604257,
+      "mortgage_rate": 6.959149846720104
+    },
+    {
+      "complex_id": 11,
+      "month": 2,
+      "units_sold": 20,
+      "avg_price": 175002.21951767866,
+      "mortgage_rate": 7.124921177131882
+    },
+    {
+      "complex_id": 11,
+      "month": 3,
+      "units_sold": 23,
+      "avg_price": 166832.9108230928,
+      "mortgage_rate": 6.339882579443667
+    },
+    {
+      "complex_id": 11,
+      "month": 4,
+      "units_sold": 20,
+      "avg_price": 181039.9176493504,
+      "mortgage_rate": 6.3993889909723665
+    },
+    {
+      "complex_id": 11,
+      "month": 5,
+      "units_sold": 19,
+      "avg_price": 167925.81811401265,
+      "mortgage_rate": 7.596445043153089
+    },
+    {
+      "complex_id": 11,
+      "month": 6,
+      "units_sold": 23,
+      "avg_price": 180501.50690521405,
+      "mortgage_rate": 8.64889324125355
+    },
+    {
+      "complex_id": 11,
+      "month": 7,
+      "units_sold": 25,
+      "avg_price": 170133.17545440458,
+      "mortgage_rate": 9.037158464944625
+    },
+    {
+      "complex_id": 11,
+      "month": 8,
+      "units_sold": 34,
+      "avg_price": 177991.34772395823,
+      "mortgage_rate": 7.552571975741862
+    },
+    {
+      "complex_id": 11,
+      "month": 9,
+      "units_sold": 18,
+      "avg_price": 186677.79233516305,
+      "mortgage_rate": 9.436183468077767
+    },
+    {
+      "complex_id": 11,
+      "month": 10,
+      "units_sold": 16,
+      "avg_price": 166945.12714203357,
+      "mortgage_rate": 8.109860073043249
+    },
+    {
+      "complex_id": 11,
+      "month": 11,
+      "units_sold": 23,
+      "avg_price": 179335.58250322985,
+      "mortgage_rate": 7.515624308030697
+    },
+    {
+      "complex_id": 11,
+      "month": 12,
+      "units_sold": 24,
+      "avg_price": 180600.79780196742,
+      "mortgage_rate": 8.193278061849385
+    }
+  ],
+  "news": [
+    {
+      "id": 0,
+      "title": "Событие 0: ипотека",
+      "event_type": "инфраструктура",
+      "sentiment": 0.6992947813548229,
+      "complex_id": 4,
+      "month": 1
+    },
+    {
+      "id": 1,
+      "title": "Событие 1: инфраструктура",
+      "event_type": "ипотека",
+      "sentiment": -0.74168116969701,
+      "complex_id": 4,
+      "month": 3
+    },
+    {
+      "id": 2,
+      "title": "Событие 2: инфраструктура",
+      "event_type": "ипотека",
+      "sentiment": 0.34340136881171346,
+      "complex_id": 3,
+      "month": 2
+    },
+    {
+      "id": 3,
+      "title": "Событие 3: скандал",
+      "event_type": "закон",
+      "sentiment": -0.9556305159393967,
+      "complex_id": 11,
+      "month": 10
+    },
+    {
+      "id": 4,
+      "title": "Событие 4: инфраструктура",
+      "event_type": "инфраструктура",
+      "sentiment": 0.6627429801250024,
+      "complex_id": 1,
+      "month": 2
+    },
+    {
+      "id": 5,
+      "title": "Событие 5: ипотека",
+      "event_type": "инфраструктура",
+      "sentiment": 0.9359475308796461,
+      "complex_id": 11,
+      "month": 11
+    },
+    {
+      "id": 6,
+      "title": "Событие 6: ипотека",
+      "event_type": "закон",
+      "sentiment": -0.039908065963049744,
+      "complex_id": 8,
+      "month": 7
+    },
+    {
+      "id": 7,
+      "title": "Событие 7: ипотека",
+      "event_type": "инфраструктура",
+      "sentiment": 0.40815953619844714,
+      "complex_id": 4,
+      "month": 3
+    },
+    {
+      "id": 8,
+      "title": "Событие 8: инфраструктура",
+      "event_type": "закон",
+      "sentiment": -0.9709106686642361,
+      "complex_id": 6,
+      "month": 6
+    },
+    {
+      "id": 9,
+      "title": "Событие 9: инфраструктура",
+      "event_type": "инфраструктура",
+      "sentiment": -0.21551190980053536,
+      "complex_id": 1,
+      "month": 11
+    },
+    {
+      "id": 10,
+      "title": "Событие 10: скандал",
+      "event_type": "инфраструктура",
+      "sentiment": -0.3034890659533993,
+      "complex_id": 2,
+      "month": 6
+    },
+    {
+      "id": 11,
+      "title": "Событие 11: закон",
+      "event_type": "скандал",
+      "sentiment": -0.20691443535745968,
+      "complex_id": 0,
+      "month": 7
+    },
+    {
+      "id": 12,
+      "title": "Событие 12: скандал",
+      "event_type": "ипотека",
+      "sentiment": 0.8990412473152842,
+      "complex_id": 9,
+      "month": 4
+    },
+    {
+      "id": 13,
+      "title": "Событие 13: закон",
+      "event_type": "ипотека",
+      "sentiment": -0.015767413840923616,
+      "complex_id": 9,
+      "month": 12
+    },
+    {
+      "id": 14,
+      "title": "Событие 14: закон",
+      "event_type": "ипотека",
+      "sentiment": 0.9600651505709541,
+      "complex_id": 3,
+      "month": 5
+    },
+    {
+      "id": 15,
+      "title": "Событие 15: ипотека",
+      "event_type": "инфраструктура",
+      "sentiment": 0.26680170863345154,
+      "complex_id": 1,
+      "month": 11
+    },
+    {
+      "id": 16,
+      "title": "Событие 16: скандал",
+      "event_type": "ипотека",
+      "sentiment": -0.07976168203285594,
+      "complex_id": 2,
+      "month": 11
+    },
+    {
+      "id": 17,
+      "title": "Событие 17: закон",
+      "event_type": "закон",
+      "sentiment": -0.6398654553014029,
+      "complex_id": 5,
+      "month": 4
+    },
+    {
+      "id": 18,
+      "title": "Событие 18: ипотека",
+      "event_type": "скандал",
+      "sentiment": 0.7486352097088342,
+      "complex_id": 7,
+      "month": 11
+    },
+    {
+      "id": 19,
+      "title": "Событие 19: ипотека",
+      "event_type": "инфраструктура",
+      "sentiment": -0.5523018681873588,
+      "complex_id": 1,
+      "month": 5
+    },
+    {
+      "id": 20,
+      "title": "Событие 20: инфраструктура",
+      "event_type": "закон",
+      "sentiment": -0.30476157103463297,
+      "complex_id": 4,
+      "month": 6
+    },
+    {
+      "id": 21,
+      "title": "Событие 21: инфраструктура",
+      "event_type": "ипотека",
+      "sentiment": 0.06884700746504602,
+      "complex_id": 4,
+      "month": 12
+    },
+    {
+      "id": 22,
+      "title": "Событие 22: инфраструктура",
+      "event_type": "инфраструктура",
+      "sentiment": -0.7425032034007122,
+      "complex_id": 9,
+      "month": 10
+    },
+    {
+      "id": 23,
+      "title": "Событие 23: ипотека",
+      "event_type": "инфраструктура",
+      "sentiment": 0.5988207978180853,
+      "complex_id": 10,
+      "month": 9
+    },
+    {
+      "id": 24,
+      "title": "Событие 24: скандал",
+      "event_type": "закон",
+      "sentiment": 0.7471572482135544,
+      "complex_id": 5,
+      "month": 1
+    },
+    {
+      "id": 25,
+      "title": "Событие 25: закон",
+      "event_type": "ипотека",
+      "sentiment": -0.8309659846386361,
+      "complex_id": 9,
+      "month": 3
+    },
+    {
+      "id": 26,
+      "title": "Событие 26: скандал",
+      "event_type": "скандал",
+      "sentiment": -0.25905579441723603,
+      "complex_id": 3,
+      "month": 6
+    },
+    {
+      "id": 27,
+      "title": "Событие 27: закон",
+      "event_type": "скандал",
+      "sentiment": 0.06253150794706808,
+      "complex_id": 9,
+      "month": 2
+    },
+    {
+      "id": 28,
+      "title": "Событие 28: инфраструктура",
+      "event_type": "скандал",
+      "sentiment": -0.4951261113119585,
+      "complex_id": 9,
+      "month": 7
+    },
+    {
+      "id": 29,
+      "title": "Событие 29: скандал",
+      "event_type": "скандал",
+      "sentiment": 0.02335488423133225,
+      "complex_id": 2,
+      "month": 12
+    },
+    {
+      "id": 30,
+      "title": "Событие 30: инфраструктура",
+      "event_type": "инфраструктура",
+      "sentiment": 0.06523453291004633,
+      "complex_id": 1,
+      "month": 9
+    },
+    {
+      "id": 31,
+      "title": "Событие 31: ипотека",
+      "event_type": "закон",
+      "sentiment": -0.9598576044445473,
+      "complex_id": 6,
+      "month": 9
+    },
+    {
+      "id": 32,
+      "title": "Событие 32: скандал",
+      "event_type": "инфраструктура",
+      "sentiment": -0.3450052956441707,
+      "complex_id": 0,
+      "month": 12
+    },
+    {
+      "id": 33,
+      "title": "Событие 33: ипотека",
+      "event_type": "ипотека",
+      "sentiment": 0.18718490710809732,
+      "complex_id": 8,
+      "month": 4
+    },
+    {
+      "id": 34,
+      "title": "Событие 34: скандал",
+      "event_type": "ипотека",
+      "sentiment": -0.003115602141885443,
+      "complex_id": 9,
+      "month": 4
+    },
+    {
+      "id": 35,
+      "title": "Событие 35: инфраструктура",
+      "event_type": "скандал",
+      "sentiment": 0.49087894836866,
+      "complex_id": 5,
+      "month": 1
+    },
+    {
+      "id": 36,
+      "title": "Событие 36: скандал",
+      "event_type": "инфраструктура",
+      "sentiment": -0.43244818840255106,
+      "complex_id": 11,
+      "month": 6
+    },
+    {
+      "id": 37,
+      "title": "Событие 37: инфраструктура",
+      "event_type": "закон",
+      "sentiment": 0.14155660933782377,
+      "complex_id": 3,
+      "month": 8
+    },
+    {
+      "id": 38,
+      "title": "Событие 38: ипотека",
+      "event_type": "инфраструктура",
+      "sentiment": 0.2115496387137743,
+      "complex_id": 10,
+      "month": 1
+    },
+    {
+      "id": 39,
+      "title": "Событие 39: инфраструктура",
+      "event_type": "ипотека",
+      "sentiment": -0.694281721631336,
+      "complex_id": 4,
+      "month": 7
+    }
+  ]
+}

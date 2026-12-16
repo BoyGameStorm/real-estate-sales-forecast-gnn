@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Прогноз продаж ЖК</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
+        h1 { color: #1f2d3d; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px; border-bottom: 1px solid #e0e0e0; text-align: left; }
+        th { background: #f0f4f8; }
+        .news-item { margin-bottom: 10px; font-size: 14px; }
+        .sent-pos { color: green; }
+        .sent-neg { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Платформа прогнозирования продаж жилой недвижимости (GNN)</h1>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Прогноз продаж по ЖК</h2>
+            <canvas id="salesChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>Новостная повестка</h2>
+            {% for n in news %}
+            <div class="news-item">
+                <b>{{ n.title }}</b> — {{ n.event_type }}
+                <span class="{% if n.sentiment >= 0 %}sent-pos{% else %}sent-neg{% endif %}">
+                    ({{ "%.2f"|format(n.sentiment) }})
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+        <h2>Сводная таблица ЖК</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ЖК</th>
+                    <th>Район</th>
+                    <th>Цена за м²</th>
+                    <th>Прогноз продаж (квартир)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in complexes %}
+                <tr>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.district }}</td>
+                    <td>{{ "%.0f"|format(c.price_per_m2) }}</td>
+                    <td>{{ c.predicted_units }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        fetch('/api/predict')
+            .then(r => r.json())
+            .then(data => {
+                const ctx = document.getElementById('salesChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(d => d.complex),
+                        datasets: [{
+                            label: 'Прогноз продаж (квартир)',
+                            data: data.map(d => d.predicted_units),
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+                });
+            });
+    </script>
+</body>
+</html>
