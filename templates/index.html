@@ -2,87 +2,100 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Прогноз продаж ЖК</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
-        h1 { color: #1f2d3d; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 8px; border-bottom: 1px solid #e0e0e0; text-align: left; }
-        th { background: #f0f4f8; }
-        .news-item { margin-bottom: 10px; font-size: 14px; }
-        .sent-pos { color: green; }
-        .sent-neg { color: red; }
-    </style>
+    <title>Платформа прогнозирования продаж недвижимости</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
-<body>
-    <h1>Платформа прогнозирования продаж жилой недвижимости (GNN)</h1>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1">RealEstate GNN Predictor</span>
+    </div>
+</nav>
 
-    <div class="grid">
-        <div class="card">
-            <h2>Прогноз продаж по ЖК</h2>
-            <canvas id="salesChart"></canvas>
+<div class="container">
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form method="GET">
+                <label class="form-label fw-bold">Выберите жилой комплекс:</label>
+                <select name="complex_id" class="form-select" onchange="this.form.submit()">
+                    {% for c in complexes %}
+                        <option value="{{ c.id }}" {% if c.id == selected.id %}selected{% endif %}>
+                            {{ c.name }} ({{ c.district }}, {{ "%.0f"|format(c.price_sqm) }} руб/м2)
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white fw-bold">Параметры объекта</div>
+                <div class="card-body">
+                    <p><strong>Район:</strong> {{ selected.district }}</p>
+                    <p><strong>Цена:</strong> {{ "%.0f"|format(selected.price_sqm) }} руб/м2</p>
+                    <p><strong>Остаток:</strong> {{ selected.inventory }} квартир</p>
+                    <hr>
+                    <div class="p-3 bg-light rounded">
+                        <div class="text-muted small">Прогноз GNN:</div>
+                        <h2 class="text-success my-1">{{ predicted_sales }} сделок</h2>
+                        <div class="text-muted small">Факт: {{ actual_sales }} сделок</div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="card">
-            <h2>Новостная повестка</h2>
-            {% for n in news %}
-            <div class="news-item">
-                <b>{{ n.title }}</b> — {{ n.event_type }}
-                <span class="{% if n.sentiment >= 0 %}sent-pos{% else %}sent-neg{% endif %}">
-                    ({{ "%.2f"|format(n.sentiment) }})
-                </span>
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white fw-bold">Динамика и прогноз продаж</div>
+                <div class="card-body">
+                    <canvas id="salesChart" height="150"></canvas>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-header bg-white fw-bold">Новостная повестка</div>
+        <div class="card-body">
+            {% for n in news %}
+                <div class="border p-2 mb-2">
+                    <strong>{{ n.title }}</strong><br>
+                    <small>{{ n.category }} | {{ n.target_district }} | {{ n.date }}</small><br>
+                    <span class="badge bg-secondary">Тональность: {{ n.sentiment }}</span>
+                    <span class="badge bg-info">Вес: {{ n.importance }}</span>
+                </div>
             {% endfor %}
         </div>
     </div>
+</div>
 
-    <div class="card" style="margin-top: 20px;">
-        <h2>Сводная таблица ЖК</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>ЖК</th>
-                    <th>Район</th>
-                    <th>Цена за м²</th>
-                    <th>Прогноз продаж (квартир)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for c in complexes %}
-                <tr>
-                    <td>{{ c.name }}</td>
-                    <td>{{ c.district }}</td>
-                    <td>{{ "%.0f"|format(c.price_per_m2) }}</td>
-                    <td>{{ c.predicted_units }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<script>
+const chartLabels = {{ chart_labels | tojson }};
+const chartValues = {{ chart_data | tojson }};
 
-    <script>
-        fetch('/api/predict')
-            .then(r => r.json())
-            .then(data => {
-                const ctx = document.getElementById('salesChart').getContext('2d');
-                new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: data.map(d => d.complex),
-                        datasets: [{
-                            label: 'Прогноз продаж (квартир)',
-                            data: data.map(d => d.predicted_units),
-                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
-                            borderColor: 'rgba(54, 162, 235, 1)',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: { responsive: true, scales: { y: { beginAtZero: true } } }
-                });
-            });
-    </script>
+const ctx = document.getElementById('salesChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: chartLabels,
+        datasets: [{
+            label: 'Продажи',
+            data: chartValues,
+            borderColor: '#0d6efd',
+            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+    }
+});
+</script>
 </body>
 </html>

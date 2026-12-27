@@ -1,18 +1,20 @@
 import torch
+import torch.nn as nn
 import torch.nn.functional as F
-from torch_geometric.nn import GATConv
+from torch_geometric.nn import SAGEConv
 
-class RealEstateGNN(torch.nn.Module):
-    def __init__(self, in_channels: int, hidden: int = 32):
+class RealEstateGNN(nn.Module):
+    def __init__(self, in_channels=6, hidden_channels=32, out_channels=1):
         super().__init__()
-        self.gat1 = GATConv(in_channels, hidden, heads=4, concat=True)
-        self.gat2 = GATConv(hidden * 4, hidden, heads=1, concat=False)
-        self.fc = torch.nn.Linear(hidden, 1)
+        self.input_proj = nn.Linear(in_channels, hidden_channels)
+        self.conv1 = SAGEConv(hidden_channels, hidden_channels)
+        self.fc1 = nn.Linear(hidden_channels, 16)
+        self.fc2 = nn.Linear(16, out_channels)
 
-    def forward(self, data):
-        x, edge_index = data.x, data.edge_index
-        x = self.gat1(x, edge_index)
-        x = F.elu(x)
-        x = self.gat2(x, edge_index)
-        x = F.elu(x)
-        return self.fc(x)
+    def forward(self, x, edge_index):
+        h0 = F.relu(self.input_proj(x))
+        h1 = F.relu(self.conv1(h0, edge_index))
+        h = h0 + h1  # residual от oversmoothing
+        h = F.relu(self.fc1(h))
+        h = F.dropout(h, p=0.1, training=self.training)
+        return self.fc2(h)

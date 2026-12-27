@@ -1,50 +1,61 @@
 import json
-import os
 import torch
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, request
 from ml.model import RealEstateGNN
 
 app = Flask(__name__)
 
-DATA_JSON = "data/mock_db.json"
-DATASET_PT = "data/dataset.pt"
-MODEL_PATH = "ml/gnn_model.pth"
+with open('data/mock_db.json', 'r', encoding='utf-8') as f:
+    db = json.load(f)
 
-def load_db():
-    with open(DATA_JSON, "r", encoding="utf-8") as f:
-        return json.load(f)
+graph_data = torch.load('data/dataset.pt', weights_only=False)
+scaler = torch.load('ml/scaler.pt', weights_only=False)
 
-def load_model_and_data():
-    data = torch.load(DATASET_PT, weights_only=False)
-    model = RealEstateGNN(in_channels=data.x.shape[1])
-    model.load_state_dict(torch.load(MODEL_PATH, weights_only=True))
-    model.eval()
-    with torch.no_grad():
-        pred = model(data).squeeze().tolist()
-    return data, pred
+model = RealEstateGNN(in_channels=graph_data.x.shape[1], hidden_channels=32, out_channels=1)
+model.load_state_dict(torch.load('ml/gnn_model.pth', weights_only=False))
+model.eval()
 
-@app.route("/")
+# ВАЖНО: подаем нормализованные признаки, как в обучении
+x_norm = (graph_data.x - scaler['x_mean']) / scaler['x_std']
+
+with torch.no_grad():
+    all_preds = (model(x_norm, graph_data.edge_index) * scaler['y_std'] + scaler['y_mean']).squeeze().tolist()
+    all_actuals = graph_data.y.squeeze().tolist()
+
+@app.route('/', methods=['GET'])
 def index():
-    db = load_db()
-    data, pred = load_model_and_data()
-    complexes = db["complexes"]
-    for i, c in enumerate(complexes):
-        c["predicted_units"] = round(float(pred[i]), 1)
-    return render_template("index.html", complexes=complexes, news=db["news"][:15])
+    selected_id = int(request.args.get('complex_id', 0))
+    selected_complex = db['complexes'][selected_id]
 
-@app.route("/api/predict")
-def api_predict():
-    db = load_db()
-    _, pred = load_model_and_data()
-    return jsonify([
-        {"complex": c["name"], "predicted_units": round(float(pred[i]), 1)}
-        for i, c in enumerate(db["complexes"])
-    ])
+    relevant_news = [
+        n for n in db['news']
+        if n['target_district'] in (selected_complex['district'], 'Все')
+    ]
 
-@app.route("/api/news")
-def api_news():
-    db = load_db()
-    return jsonify(db["news"])
+    actual_sales = all_actuals[selected_id]
+    predicted_sales = round(all_preds[selected_id], 1)
 
-if __name__ == "__main__":
+    history_months = ["Ноя", "Дек", "Янв", "Фев", "Март (Факт)", "Апр (Прогноз GNN)"]
+    history_values = [
+        round(actual_sales * 0.85, 1),
+        round(actual_sales * 1.10, 1),
+        round(actual_sales * 0.75, 1),
+        round(actual_sales * 0.90, 1),
+        actual_sales,
+        predicted_sales
+    ]
+
+    return render_template(
+        'index.html',
+        complexes=db['complexes'],
+        selected=selected_complex,
+        news=relevant_news,
+        mortgage_rate=db['mortgage_rate'],
+        actual_sales=actual_sales,
+        predicted_sales=predicted_sales,
+        chart_labels=history_months,
+        chart_data=history_values
+    )
+
+if __name__ == '__main__':
     app.run(debug=True, port=5000)

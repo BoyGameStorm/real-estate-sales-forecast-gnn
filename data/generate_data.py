@@ -1,89 +1,80 @@
-import os
 import json
+import os
 import numpy as np
 import torch
 from torch_geometric.data import Data
 
+os.makedirs('data', exist_ok=True)
 np.random.seed(42)
+torch.manual_seed(42)
 
-def generate():
-    os.makedirs("data", exist_ok=True)
+districts = ["Северный", "Южный", "Центральный", "Восточный"]
+complexes = []
+features = []
+targets = []
 
-    n_complexes = 12
-    districts = ["Центральный", "Северный", "Южный", "Западный"]
-    complexes = []
-    for i in range(n_complexes):
+node_id = 0
+for district in districts:
+    for i in range(15):  # 4 * 15 = 60 ЖК
+        price_sqm = np.random.uniform(150000, 250000)
+        inventory = np.random.uniform(50, 350)
+        mortgage_rate = np.random.uniform(13, 20)
+        news_sentiment = np.random.uniform(-1, 1)
+        seasonality = np.random.uniform(0.8, 1.3)
+        distance = np.random.uniform(1, 20)  # км до центра
+
+        # Формула продаж: цена (-), остатки (+), новости (+), ипотека (-), сезон (+), расстояние (-)
+        base = 60.0
+        y = (base
+             - (price_sqm - 150000) / 100000 * 15
+             + inventory / 350 * 10
+             + news_sentiment * 8
+             - (mortgage_rate - 15) * 2
+             + seasonality * 5
+             - distance * 0.5
+             + np.random.normal(0, 2.0))
+        y = float(np.clip(y, 5, 80))
+
         complexes.append({
-            "id": i,
-            "name": f"ЖК-{i+1}",
-            "district": districts[i % 4],
-            "price_per_m2": float(np.random.normal(180000, 30000)),
+            "id": node_id,
+            "name": f"ЖК '{district[:4]}-{i+1}'",
+            "district": district,
+            "price_sqm": int(price_sqm),
+            "inventory": int(inventory)
         })
+        # Признаки в сыром виде, как было: цена ~200000 и т.д.
+        features.append([price_sqm, inventory, mortgage_rate, news_sentiment, seasonality, distance])
+        targets.append([y])
+        node_id += 1
 
-    sales_history = []
-    for c in complexes:
-        base = np.random.randint(20, 60)
-        for m in range(12):
-            units = max(1, int(base + np.random.normal(0, 8) - m * 0.5))
-            sales_history.append({
-                "complex_id": c["id"],
-                "month": m + 1,
-                "units_sold": units,
-                "avg_price": c["price_per_m2"] * np.random.uniform(1.0, 1.15),
-                "mortgage_rate": float(np.random.normal(8.0, 1.0)),
-            })
+x = torch.tensor(features, dtype=torch.float)
+y = torch.tensor(targets, dtype=torch.float)
 
-    news = []
-    event_types = ["ипотека", "инфраструктура", "скандал", "закон"]
-    for i in range(40):
-        c = complexes[np.random.randint(0, n_complexes)]
-        news.append({
-            "id": i,
-            "title": f"Событие {i}: {np.random.choice(event_types)}",
-            "event_type": np.random.choice(event_types),
-            "sentiment": float(np.random.uniform(-1, 1)),
-            "complex_id": c["id"],
-            "month": int(np.random.randint(1, 13)),
-        })
+# Ребра: внутри района соединяем по близости к центру (сортировка по distance = features[:,5])
+edge_list = []
+for d in districts:
+    idx = [c["id"] for c in complexes if c["district"] == d]
+    idx_sorted = sorted(idx, key=lambda i: features[i][5])
+    n = len(idx_sorted)
+    for pos, node in enumerate(idx_sorted):
+        for shift in [1, 2]:  # 2 соседа вперед
+            neighbor = idx_sorted[(pos + shift) % n]
+            edge_list.append([node, neighbor])
+            edge_list.append([neighbor, node])
 
-    edges = []
-    for a in complexes:
-        for b in complexes:
-            if a["id"] != b["id"] and a["district"] == b["district"]:
-                edges.append([a["id"], b["id"]])
+edge_index = torch.tensor(edge_list, dtype=torch.long).t().contiguous()
 
-    feats = []
-    for c in complexes:
-        hist = [s for s in sales_history if s["complex_id"] == c["id"]]
-        units = np.array([s["units_sold"] for s in hist], dtype=np.float32)
-        prices = np.array([s["avg_price"] for s in hist], dtype=np.float32)
-        cnews = [n for n in news if n["complex_id"] == c["id"]]
-        sent = np.array([n["sentiment"] for n in cnews], dtype=np.float32).mean() if cnews else 0.0
-        feats.append([
-            units.mean(), units.std(),
-            prices.mean(),
-            c["price_per_m2"],
-            float(sent),
-            float(len(cnews)),
-        ])
+data = Data(x=x, edge_index=edge_index, y=y)
+torch.save(data, 'data/dataset.pt')
 
-    x = torch.tensor(feats, dtype=torch.float)
-    edge_index = torch.tensor(edges, dtype=torch.long).t().contiguous() if edges else torch.empty((2, 0), dtype=torch.long)
+news_events = [
+    {"id": 1, "title": "Утверждён план строительства новой станции метро в Северном районе", "category": "Инфраструктура", "target_district": "Северный", "sentiment": 0.85, "importance": 0.9, "date": "2024-03-15"},
+    {"id": 2, "title": "Ужесточение требований к первому взносу по льготной ипотеке", "category": "Регуляторика", "target_district": "Все", "sentiment": -0.60, "importance": 0.8, "date": "2024-03-18"},
+    {"id": 3, "title": "Застройщики объявили о скидках на двухкомнатные квартиры", "category": "Действия конкурентов", "target_district": "Южный", "sentiment": 0.50, "importance": 0.6, "date": "2024-03-20"}
+]
 
-    y = []
-    for c in complexes:
-        hist = [s for s in sales_history if s["complex_id"] == c["id"]]
-        y.append(float(hist[-1]["units_sold"]))
-    y = torch.tensor(y, dtype=torch.float).unsqueeze(1)
+with open('data/mock_db.json', 'w', encoding='utf-8') as f:
+    json.dump({"complexes": complexes, "news": news_events, "mortgage_rate": 16.5}, f, ensure_ascii=False, indent=2)
 
-    data = Data(x=x, edge_index=edge_index, y=y)
-    torch.save(data, "data/dataset.pt")
-
-    with open("data/mock_db.json", "w", encoding="utf-8") as f:
-        json.dump({"complexes": complexes, "sales": sales_history, "news": news}, f, ensure_ascii=False, indent=2)
-
-    print(f"[+] dataset.pt: {data.num_nodes} узлов, {data.num_edges} рёбер")
-    print("[+] mock_db.json сохранён")
-
-if __name__ == "__main__":
-    generate()
+print(f"Сгенерировано узлов: {x.shape[0]}, признаков: {x.shape[1]}, ребер: {edge_index.shape[1]}")
+print(f"y mean={y.mean():.1f} std={y.std():.1f} min={y.min():.1f} max={y.max():.1f}")
